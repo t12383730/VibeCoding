@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f5">
+  <title>Vibe Coding：AI 協作開發應用</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: #172a35;
+      background: #f5f7f5;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --ink: #172a35;
+      --muted: #62727a;
+      --accent: #087c70;
+      --line: #e2e9e5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 4%, rgba(181, 222, 203, 0.3), transparent 28rem),
+        #f5f7f5;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-size: 0.95rem;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--accent);
+      color: white;
+      font-size: 0.78rem;
+      letter-spacing: -0.06em;
+    }
+
+    .course-label {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    main {
+      padding: 78px 0 84px;
+    }
+
+    .intro {
+      max-width: 720px;
+      margin-bottom: 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 750;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 2px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 760;
+      letter-spacing: -0.055em;
+      line-height: 1.18;
+    }
+
+    .intro-copy {
+      max-width: 590px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.85;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 720;
+      letter-spacing: -0.02em;
+    }
+
+    .section-heading span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      min-height: 270px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 8px 26px rgba(27, 55, 45, 0.035);
+      transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #b8d7ca;
+      box-shadow: 0 16px 34px rgba(27, 55, 45, 0.09);
+    }
+
+    .card-top {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 27px;
+    }
+
+    .card-number {
+      color: #8a9a96;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .card-symbol {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 13px;
+      background: #eaf4ee;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 750;
+    }
+
+    .project-card h3 {
+      margin: 0 0 9px;
+      font-size: 1.22rem;
+      font-weight: 730;
+      letter-spacing: -0.025em;
+    }
+
+    .project-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.75;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 23px;
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 730;
+      text-decoration: none;
+    }
+
+    .card-link span {
+      transition: transform 180ms ease;
+    }
+
+    .card-link:hover span {
+      transform: translateX(4px);
+    }
+
+    .card-link:focus-visible,
+    .brand:focus-visible {
+      outline: 3px solid #78b9a2;
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 28px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding: 60px 0 64px;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        min-height: 230px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        width: min(100% - 36px, 1120px);
+      }
+
+      header {
+        padding: 20px 0;
+      }
+
+      .course-label {
+        max-width: 110px;
+        text-align: right;
+      }
+
+      main {
+        padding-top: 48px;
+      }
+
+      .intro {
+        margin-bottom: 34px;
+      }
+
+      .intro-copy {
+        font-size: 0.98rem;
+      }
+
+      .project-card {
+        padding: 22px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a class="brand" href="./index.html" aria-label="Vibe Coding 課程首頁">
+        <span class="brand-mark" aria-hidden="true">VC</span>
+        <span>Vibe Coding</span>
+      </a>
+      <span class="course-label">AI 協作開發應用班</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Build with AI</p>
+        <h1 id="page-title">Vibe Coding：<br>AI 協作開發應用</h1>
+        <p class="intro-copy">
+          從想法出發，與 AI 一起把日常情境化為可操作的小工具。選擇一個實作案例，開始體驗協作開發。
+        </p>
+      </section>
+
+      <section aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">實作案例</h2>
+          <span>三個情境，動手探索</span>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="card-top">
+              <span class="card-number">CASE 01</span>
+              <span class="card-symbol" aria-hidden="true">♫</span>
+            </div>
+            <h3>故事配音</h3>
+            <p>試聽同一段故事的兩種配樂，感受聲音如何改變敘事氛圍。</p>
+            <a class="card-link" href="./01_story/index.html">開啟案例 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="project-card">
+            <div class="card-top">
+              <span class="card-number">CASE 02</span>
+              <span class="card-symbol" aria-hidden="true">$</span>
+            </div>
+            <h3>午餐訂購清單</h3>
+            <p>設定預算與飲食條件，快速篩選符合需求的午餐選項。</p>
+            <a class="card-link" href="./02_lunch/index.html">開啟案例 <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="project-card">
+            <div class="card-top">
+              <span class="card-number">CASE 03</span>
+              <span class="card-symbol" aria-hidden="true">♪</span>
+            </div>、
+            <h3>活動音控</h3>
+            <p>播放迎賓音樂與掌聲音效，體驗活動現場的簡易音控流程。</p>
+            <a class="card-link" href="./03_sound/index.html">開啟案例 <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Vibe Coding：AI 協作開發應用班</span>
+      <span>從靈感到實作，一起完成</span>
+    </footer>
+  </div>
+</body>
+</html>
