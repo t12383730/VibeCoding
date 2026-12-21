@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello Vide Coding</title>
+
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      color: #29106e;
+      background: #cae2c4;
+      text-align: center;
+    }
+    h1 {
+      color: #097363;
+      letter-spacing: 0.06em;
+    }
+    hr {
+      border: none;
+      border-top: 2px solid #097363;
+      margin: 1rem 0;
+    }
+    p {
+      font-size: 1.25rem;
+      font-weight: bold;
+      line-height: 1.6;
+      letter-spacing: 0.02em;
+    }
+    #myb {
+      background-color: #097363;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="myh1">Welcome to lunch Order System</h1>
+  <hr>
+  <button id="myb">click me</button>
+  <p id="myp">這道料理香氣誘人，滋味美味可口，令人垂涎三尺。</p>
+
+  <script>
+    document.getElementById('myp').addEventListener('click', function(){
+      this.style.color = '#b30cd4';
+    });
+    document.getElementById('myp').addEventListener('mouseenter', function() {
+      this.style.color = `#${Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')}`;
+    });
+
+    console.log('Hello Vibe Coding');
+
+    const title = document.getElementById('myh1');
+
+    title.addEventListener('mouseenter', () => {
+      title.style.color = `#${Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0')}`;
+      title.textContent = '歡迎來到午餐訂購系統！';
+    });
+
+    title.addEventListener('mouseleave', () => {
+      title.textContent = 'Welcome to lunch Order System';
+      title.style.color = 'inherit';
+
+      myp.style.display = 'inherit';
+    });
+
+    function showMessage(){
+      alert('歡迎使用午餐訂購系統！');
+
+      myp.style.display = 'none';
+    }
+
+    //document.getElementById('myb').addEventListener('click', showMessage);
+    document.getElementById('myb').onclick = showMessage;
+    document.getElementById('myb').onmouseenter = showMessage;
+  </script>
+</body>
+</html>
