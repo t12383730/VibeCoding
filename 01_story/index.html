@@ -55,6 +55,11 @@
     <button id="a">試聽 A</button>
     <button id="b">試聽 B</button>
     <button id="stop">停止試聽</button>
+    <label>
+      音量
+      <input id="volume" type="range" min="0" max="100" value="50">
+      <span id="volume-label">50%</span>
+    </label>
     <p id="status" role="status">請選擇試聽 A 或 B。</p>
     <audio id="player" preload="auto"></audio>
     <small>同一故事的兩段原創配樂，請比較氣氛。</small>
@@ -64,7 +69,16 @@
   <script>
     const player = document.getElementById("player");
     const status = document.getElementById("status");
+    const volume = document.getElementById("volume");
+    const volumeLabel = document.getElementById("volume-label");
     let request = 0;
+
+    player.volume = 0.5;
+    volume.oninput = () => {
+      const percent = volume.valueAsNumber;
+      player.volume = percent / 100;
+      volumeLabel.textContent = percent + "%";
+    };
 
     async function playSample(label, file) {
       const current = ++request;
