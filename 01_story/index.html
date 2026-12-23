@@ -54,6 +54,7 @@
     <p>門後傳來一聲：「你回來了。」</p>
     <button id="a">試聽 A</button>
     <button id="b">試聽 B</button>
+    <button id="mute" type="button" aria-pressed="false">靜音</button>
     <button id="stop">停止試聽</button>
     <label>
       音量
@@ -71,9 +72,17 @@
     const status = document.getElementById("status");
     const volume = document.getElementById("volume");
     const volumeLabel = document.getElementById("volume-label");
+    const mute = document.getElementById("mute");
     let request = 0;
 
     player.volume = 0.5;
+    player.muted = false;
+    mute.onclick = () => {
+      player.muted = !player.muted;
+      mute.textContent = player.muted ? "解除靜音" : "靜音";
+      mute.setAttribute("aria-pressed", String(player.muted));
+    };
+
     volume.oninput = () => {
       const percent = volume.valueAsNumber;
       player.volume = percent / 100;

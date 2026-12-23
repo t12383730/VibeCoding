@@ -65,6 +65,7 @@
     </label>
 
     <h2>可選餐點</h2>
+    <p id="count" aria-live="polite"></p>
     <div id="list"></div>
 
     <h2>我的午餐（模擬選擇）</h2>
@@ -99,6 +100,7 @@
       const list = get("list");
       list.replaceChildren();
       const options = eligible();
+      get("count").textContent = "符合 " + options.length + " 筆";
       get("result").textContent = "尚未選餐";
 
       if (!options.length) {

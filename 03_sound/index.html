@@ -115,10 +115,10 @@
 
       fadeOriginalVolume = player.volume;
       const fadeStartedAt = Date.now();
-      const fadeDuration = 2000;
+      const fadeDurationMs = 2000;
 
       fadeTimer = setInterval(() => {
-        const progress = Math.min((Date.now() - fadeStartedAt) / fadeDuration, 1);
+        const progress = Math.min((Date.now() - fadeStartedAt) / fadeDurationMs, 1);
         player.volume = fadeOriginalVolume * (1 - progress);
 
         if (progress === 1) {
