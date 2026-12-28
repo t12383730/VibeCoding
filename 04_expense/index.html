@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>個人記帳</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="expense-app">
+    <header class="page-header">
+      <p class="eyebrow">每日支出</p>
+      <h1>個人記帳</h1>
+    </header>
+
+    <section class="total-card" aria-label="支出合計">
+      <p class="total-label">支出合計</p>
+      <p class="total-value"><strong id="total-amount">0</strong><span>元</span></p>
+    </section>
+
+    <section class="entry-section" aria-label="新增支出">
+      <form id="expense-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="expense-item">支出項目</label>
+            <input id="expense-item" type="text" placeholder="例如：午餐便當" aria-describedby="expense-item-error">
+            <p id="expense-item-error" class="field-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="expense-category">分類</label>
+            <select id="expense-category" aria-describedby="expense-category-error">
+              <option value="">請選擇分類</option>
+              <option value="餐飲">餐飲</option>
+              <option value="交通">交通</option>
+              <option value="生活">生活</option>
+              <option value="其他">其他</option>
+            </select>
+            <p id="expense-category-error" class="field-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="field amount-field">
+          <label for="expense-amount">金額（新臺幣元）</label>
+          <input id="expense-amount" type="number" min="1" step="1" inputmode="numeric" placeholder="輸入金額" aria-describedby="expense-amount-error">
+          <p id="expense-amount-error" class="field-error" aria-live="polite"></p>
+        </div>
+
+        <button class="add-button" type="submit">新增支出</button>
+        <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="details-section" aria-labelledby="details-heading">
+      <div class="section-heading">
+        <h2 id="details-heading">支出明細</h2>
+        <span id="record-count" class="empty-label">尚無支出</span>
+      </div>
+      <div id="expense-list" class="expense-list" aria-live="polite">
+        <p class="empty-state">尚無支出</p>
+      </div>
+    </section>
+
+    <details class="data-view">
+      <summary>資料檢視（展開）</summary>
+      <pre id="data-json">[]</pre>
+    </details>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
