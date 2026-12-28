@@ -4,57 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>活動音控</title>
-  <style>
-    body {
-      font: 1.2rem/1.6 system-ui, sans-serif;
-      color: #182d39;
-      background: #f4f1e8;
-    }
-
-    main {
-      max-width: 42rem;
-      margin: 7vh auto;
-      background: white;
-      padding: 2rem;
-      border-top: 7px solid #097363;
-    }
-
-    button,
-    input {
-      font: inherit;
-      margin: 0.3rem;
-      padding: 0.4rem 0.7rem;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    small {
-      display: block;
-    }
-
-    .home-link {
-      display: inline-block;
-      margin-top: 1.2rem;
-      color: #097363;
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .home-link:hover {
-      text-decoration: underline;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <h1>活動音控</h1>
-    <button id="welcome">迎賓音樂</button>
-    <button id="clap">掌聲</button>
-    <button id="fade" hidden>淡出停止</button>
-    <button id="stop" hidden>停止播放</button>
+    <div class="play-controls">
+      <button id="welcome" class="button button-primary" type="button">迎賓音樂</button>
+      <button id="clap" class="button button-primary" type="button">掌聲</button>
+    </div>
+    <div class="stop-controls">
+      <button id="stop" class="button button-danger" type="button" hidden>停止播放</button>
+      <button id="fade" class="button button-outline" type="button" hidden>2 秒淡出後停止</button>
+    </div>
     <p id="state" aria-live="polite">待命中</p>
     <audio id="player" preload="auto"></audio>
     <small>原創迎賓配樂與掌聲取樣音效。切換音效會停止上一段。</small>
@@ -63,6 +25,7 @@
 
   <script>
     const player = document.getElementById("player");
+    const main = document.querySelector("main");
     const state = document.getElementById("state");
     const fadeButton = document.getElementById("fade");
     const stopButton = document.getElementById("stop");
@@ -70,7 +33,13 @@
     let fadeTimer = null;
     let fadeOriginalVolume = player.volume;
 
-    function cancelFade() {
+    function showPlaybackControls(visible) {
+      fadeButton.hidden = !visible;
+      stopButton.hidden = !visible;
+      main.classList.toggle("playing", visible);
+    }
+
+    function clearFade() {
       if (fadeTimer === null) {
         return;
       }
@@ -82,22 +51,23 @@
 
     async function playSound(file, label, loop) {
       const current = ++request;
-      cancelFade();
+      clearFade();
       player.pause();
       player.loop = loop;
       player.src = file;
       state.textContent = "載入" + label;
+      showPlaybackControls(false);
 
       try {
         await player.play();
         if (current === request) {
           state.textContent = "播放" + label;
-          fadeButton.hidden = false;
-          stopButton.hidden = false;
+          showPlaybackControls(true);
         }
       } catch (error) {
         if (current === request) {
           state.textContent = "無法播放，請確認音效檔案完整且可讀取。";
+          showPlaybackControls(false);
         }
       }
     }
@@ -108,7 +78,7 @@
     document.getElementById("clap").onclick = () =>
       playSound("applause.wav", "掌聲", false);
 
-    document.getElementById("fade").onclick = () => {
+    fadeButton.onclick = () => {
       if (fadeTimer !== null || player.paused) {
         return;
       }
@@ -122,33 +92,28 @@
         player.volume = fadeOriginalVolume * (1 - progress);
 
         if (progress === 1) {
-          clearInterval(fadeTimer);
-          fadeTimer = null;
+          clearFade();
           player.pause();
           player.currentTime = 0;
-          player.volume = fadeOriginalVolume;
           state.textContent = "已停止";
-
-          fadeButton.hidden = true;
-          stopButton.hidden = true;
+          showPlaybackControls(false);
         }
       }, 50);
     };
 
-    document.getElementById("stop").onclick = () => {
+    stopButton.onclick = () => {
       request++;
-      cancelFade();
+      clearFade();
       player.pause();
       player.currentTime = 0;
       state.textContent = "已停止";
-
-      fadeButton.hidden = true;
-      stopButton.hidden = true;
+      showPlaybackControls(false);
     };
 
     player.onended = () => {
-      cancelFade();
+      clearFade();
       state.textContent = "待命中";
+      showPlaybackControls(false);
     };
   </script>
 </body>

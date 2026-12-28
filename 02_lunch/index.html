@@ -4,69 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>午餐訂購系統</title>
-  <style>
-    body {
-      font: 1.2rem/1.6 system-ui, sans-serif;
-      color: #182d39;
-      background: #f4f1e8;
-    }
-
-    main {
-      max-width: 42rem;
-      margin: 7vh auto;
-      background: white;
-      padding: 2rem;
-      border-top: 7px solid #097363;
-    }
-
-    button,
-    input {
-      font: inherit;
-      margin: 0.3rem;
-      padding: 0.4rem 0.7rem;
-    }
-
-    button {
-      cursor: pointer; color: #b30cd4;
-    }
-
-    small {
-      display: block;
-    }
-
-    .home-link {
-      display: inline-block;
-      margin-top: 1.2rem;
-      color: #097363;
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .home-link:hover {
-      text-decoration: underline;
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
+  <main class="container lunch-app">
     <h1>午餐訂購系統</h1>
-    <label>
-      預算上限（元）
-      <input id="budget" type="number" min="0" value="150">
-    </label>
-    <label>
-      <input id="avoid" type="checkbox" checked>
-      不吃牛
-    </label>
-    <label>
-      <input id="vegetarian" type="checkbox">
-      素食
-    </label>
+    <div class="row g-3 filter-panel" aria-label="餐點篩選條件">
+      <div class="col-12 col-md-4">
+        <label class="form-label" for="budget">預算上限（元）</label>
+        <input id="budget" class="form-control" type="number" min="0" value="150">
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="form-check">
+          <input id="avoid" class="form-check-input" type="checkbox" checked>
+          <label class="form-check-label" for="avoid">不吃牛</label>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="form-check">
+          <input id="vegetarian" class="form-check-input" type="checkbox">
+          <label class="form-check-label" for="vegetarian">素食</label>
+        </div>
+      </div>
+    </div>
 
-    <h2>可選餐點</h2>
-    <p id="count" aria-live="polite"></p>
-    <div id="list"></div>
+    <div class="section-title">
+      <h2>可選餐點</h2>
+      <span id="matchCount" class="match-count" aria-live="polite"></span>
+    </div>
+    <div id="list" class="row g-3"></div>
 
     <h2>我的午餐（模擬選擇）</h2>
     <p id="result" aria-live="polite"></p>
@@ -100,21 +67,64 @@
       const list = get("list");
       list.replaceChildren();
       const options = eligible();
-      get("count").textContent = "符合 " + options.length + " 筆";
+      get("matchCount").textContent = "符合 " + options.length + " 筆";
       get("result").textContent = "尚未選餐";
 
       if (!options.length) {
-        list.textContent = "沒有符合條件的餐點，請調整條件或詢問店家。";
+        const empty = document.createElement("p");
+        empty.className = "col-12 empty-message";
+        empty.textContent = "沒有符合條件的餐點，請調整條件或詢問店家。";
+        list.append(empty);
+        return;
       }
 
       for (const dish of options) {
+        const column = document.createElement("div");
+        column.className = "col-12 col-md-6";
         const choice = document.createElement("button");
         choice.type = "button";
-        choice.textContent = dish.name + " " + dish.price + " 元";
+        choice.className = "card btn w-100 text-start dish-choice";
+        choice.setAttribute("aria-pressed", "false");
+
+        const content = document.createElement("span");
+        content.className = "dish-choice-content";
+        const info = document.createElement("span");
+        info.className = "dish-info";
+        const name = document.createElement("span");
+        name.className = "dish-name";
+        name.textContent = dish.name;
+        const details = document.createElement("span");
+        details.className = "dish-details";
+        const price = document.createElement("span");
+        price.textContent = dish.price + " 元";
+        details.append(price);
+        if (dish.vegetarian) {
+          const badge = document.createElement("span");
+          badge.className = "badge vegetarian-badge";
+          badge.textContent = "素食";
+          details.append(badge);
+        }
+        info.append(name, details);
+
+        const check = document.createElement("span");
+        check.className = "selection-check";
+        check.setAttribute("aria-hidden", "true");
+        content.append(info, check);
+        choice.append(content);
         choice.onclick = () => {
-          get("result").textContent = "已選：" + choice.textContent;
+          for (const option of list.querySelectorAll(".dish-choice")) {
+            const selected = option === choice;
+            option.setAttribute("aria-pressed", String(selected));
+            option.classList.toggle("is-selected", selected);
+            option.querySelector(".selection-check").textContent = selected
+              ? "✓"
+              : "";
+          }
+          get("result").textContent =
+            "已選：" + dish.name + " " + dish.price + " 元";
         };
-        list.append(choice);
+        column.append(choice);
+        list.append(column);
       }
     }
 

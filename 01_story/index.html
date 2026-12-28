@@ -4,64 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>故事配音</title>
-  <style>
-    body {
-      font: 1.2rem/1.6 system-ui, sans-serif;
-      color: #182d39;
-      background: #f4f1e8;
-    }
-
-    main {
-      max-width: 42rem;
-      margin: 7vh auto;
-      background: white;
-      padding: 2rem;
-      border-top: 7px solid #097363;
-    }
-
-    button,
-    input {
-      font: inherit;
-      margin: 0.3rem;
-      padding: 0.4rem 0.7rem;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    small {
-      display: block;
-    }
-
-    .home-link {
-      display: inline-block;
-      margin-top: 1.2rem;
-      color: #097363;
-      font-size: 1rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .home-link:hover {
-      text-decoration: underline;
-    }
-  </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
     <h1>故事配音</h1>
-    <p>門後傳來一聲：「你回來了。」</p>
-    <button id="a">試聽 A</button>
-    <button id="b">試聽 B</button>
-    <button id="mute" type="button" aria-pressed="false">靜音</button>
-    <button id="stop">停止試聽</button>
-    <label>
-      音量
+    <p class="story-text">門後傳來一聲：「你回來了。」</p>
+    <div class="sample-buttons">
+      <button id="a" class="button button-primary" type="button">試聽 A</button>
+      <button id="b" class="button button-primary" type="button">試聽 B</button>
+    </div>
+    <div class="utility-buttons">
+      <button id="mute" class="button button-outline" type="button" aria-pressed="false">靜音</button>
+      <button id="stop" class="button button-outline" type="button">停止試聽</button>
+    </div>
+    <label class="volume-control">
+      <span>音量</span>
       <input id="volume" type="range" min="0" max="100" value="50">
       <span id="volume-label">50%</span>
     </label>
-    <p id="status" role="status">請選擇試聽 A 或 B。</p>
+    <div class="status-row">
+      <p id="status" role="status">請選擇試聽 A 或 B。</p>
+      <span id="muteState" class="mute-state" aria-live="polite">未靜音</span>
+    </div>
     <audio id="player" preload="auto"></audio>
     <small>同一故事的兩段原創配樂，請比較氣氛。</small>
     <a class="home-link" href="../index.html">← 回到首頁</a>
@@ -73,6 +38,7 @@
     const volume = document.getElementById("volume");
     const volumeLabel = document.getElementById("volume-label");
     const mute = document.getElementById("mute");
+    const muteState = document.getElementById("muteState");
     let request = 0;
 
     player.volume = 0.5;
@@ -81,6 +47,7 @@
       player.muted = !player.muted;
       mute.textContent = player.muted ? "解除靜音" : "靜音";
       mute.setAttribute("aria-pressed", String(player.muted));
+      muteState.textContent = player.muted ? "已靜音" : "未靜音";
     };
 
     volume.oninput = () => {
